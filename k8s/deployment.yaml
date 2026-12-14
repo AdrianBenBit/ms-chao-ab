@@ -2,23 +2,32 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ms-chao
+  namespace: adrianbenbit-dev
+  labels:
+    app: ms-chao
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: ms-chao
+
   template:
     metadata:
       labels:
         app: ms-chao
+
     spec:
       containers:
         - name: ms-chao
-          image: adrianbenbit/img-chao-ab:REEMPLAZAR_SHA
+          image: adrianbenbit/img-chao-ab:IMAGE_TAG
           imagePullPolicy: IfNotPresent
+
           ports:
-            - containerPort: 8000
-              name: http
+            - name: http
+              containerPort: 8000
+              protocol: TCP
 
           resources:
             requests:
@@ -44,3 +53,4 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
             timeoutSeconds: 3
+            failureThreshold: 3
